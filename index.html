@@ -52,6 +52,13 @@ footer a{color:#ff8794;text-decoration:none}
 .launch-screen{background:linear-gradient(145deg,#171b25,#0d1118);border:1px solid #71313b;border-radius:18px;padding:22px;margin:14px 0;text-align:center;box-shadow:0 12px 32px #0005}
 .launch-screen[hidden]{display:none}
 .launch-screen .host-tag{display:inline-block;padding:6px 12px;border:1px solid #61303a;border-radius:99px;color:#ff9aa5;font-size:11px}
+.launch-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px auto;max-width:680px}
+.meta-card,.host-info-box{background:#0b1017;border:1px solid #303846;border-radius:12px;padding:13px 10px;text-align:center}
+.meta-card small{display:block;color:#9da8b7;font-size:10px;margin-bottom:8px}
+.meta-card strong{display:block;color:#fff;font-size:15px;line-height:1.6;overflow-wrap:anywhere}
+.host-info-box{max-width:680px;margin:12px auto;text-align:right;line-height:2;color:#c5ceda;font-size:12px}
+.host-info-box b{color:#ff8794}
+@media(max-width:520px){.launch-meta{gap:7px}.meta-card{padding:10px 5px}.meta-card strong{font-size:12px}}
 .launch-screen h2{font-size:clamp(21px,4vw,28px);margin:14px 0 8px}
 .launch-screen p{font-size:12px;color:#b8c1ce;line-height:2;margin:8px 0}
 .launch-actions{display:grid;grid-template-columns:1fr;gap:10px;max-width:420px;margin:18px auto 0}
@@ -78,7 +85,7 @@ footer a{color:#ff8794;text-decoration:none}
 </svg>
 <p>مرجع تخصصی بازی و خدمات کنسول</p>
 </header>
-<section class="launch-screen" id="launchScreen" hidden aria-live="polite"><span class="host-tag">ZAND DIGITAL · PRIVATE LAUNCHER</span><h2 id="launchTitle">آماده‌سازی میزبان</h2><p id="launchDescription">میزبان سازگار با فریمور انتخاب‌شده آماده باز شدن است.</p><div class="launch-actions"><a class="launch-btn" id="launchNow" href="#">ورود به محیط اجرای هاست</a><a class="back-btn" href="./">بازگشت به انتخاب فریمور</a></div><p class="launch-note">برای حفظ سازگاری مرورگر PS4، محیط اجرای هاست در همان دامنه و به‌صورت صفحه اصلی باز می‌شود؛ از iframe استفاده نمی‌کنیم.</p></section>
+<section class="launch-screen" id="launchScreen" hidden aria-live="polite"><span class="host-tag">ZAND DIGITAL · PRIVATE LAUNCHER</span><h2 id="launchTitle">آماده‌سازی میزبان</h2><p id="launchDescription">میزبان سازگار با فریمور انتخاب‌شده آماده باز شدن است.</p><div class="launch-meta"><div class="meta-card"><small>آخرین بروزرسانی</small><strong id="metaDate">۱۴۰۵/۰۹/۱۷</strong></div><div class="meta-card"><small>نسخه فریمور</small><strong id="metaFirmware">—</strong></div><div class="meta-card"><small>نوع هاست</small><strong id="metaHostType">—</strong></div></div><div class="host-info-box"><b>اطلاعات میزبان</b><br><span id="metaHostInfo">اطلاعات میزبان انتخاب‌شده</span></div><div class="launch-actions"><a class="launch-btn" id="launchNow" href="#">ورود به محیط اجرای هاست</a><a class="back-btn" href="./">بازگشت به انتخاب فریمور</a></div><p class="launch-note">برای حفظ سازگاری مرورگر PS4، محیط اجرای هاست در همان دامنه و به‌صورت صفحه اصلی باز می‌شود؛ از iframe استفاده نمی‌کنیم.</p></section>
 <section class="hero">
 <div class="eyebrow">PLAYSTATION 4 · HOST</div>
 <h2>هاست اختصاصی پلی‌استیشن ۴</h2>
@@ -89,7 +96,7 @@ footer a{color:#ff8794;text-decoration:none}
 </section>
 <section class="panel">
 <h3>انتخاب فریمور دستگاه</h3>
-<p class="sub">کادر «۵ تا ۱۴.۰۲» میزبان یکپارچه را باز می‌کند. این میزبان فقط فریمورهای دقیقاً پشتیبانی‌شده در صفحه خودش را می‌پذیرد؛ همه نسخه‌های بین ۵ تا ۱۴.۰۲ پشتیبانی نمی‌شوند.</p>
+
 <div class="grid" id="firmware-grid">
 <a class="version range-card" href="?host=unified" aria-label="۵ تا ۱۴.۰۲"><strong class="range-numbers"><span>5.00</span><i>تا</i><span>14.02</span></strong></a>
 <a class="version" href="?host=672" aria-label="6.72"><strong>6.72</strong></a>
@@ -120,6 +127,7 @@ footer a{color:#ff8794;text-decoration:none}
 </main>
 
 <script>
+var ZD_HOST_META = {"505":{"firmware":"۵.۰۵","type":"PS4 AIO","info":"میزبان مستقل PS4 AIO برای فریمور ۵.۰۵."},"672":{"firmware":"۶.۷۲","type":"PS4 AIO","info":"میزبان مستقل PS4 AIO برای فریمور ۶.۷۲."},"700":{"firmware":"۷.۰۰ تا ۸.۵۲","type":"PS4 AIO","info":"انتخاب‌گر نسخه میزبان PS4 AIO."},"900":{"firmware":"۹.۰۰ تا ۹.۶۰","type":"PS4 AIO","info":"انتخاب‌گر نسخه میزبان PS4 AIO."},"1000":{"firmware":"۱۰.۰۰ تا ۱۱.۰۲","type":"CSSFontFace / UAF","info":"انتخاب‌گر نسخه میزبان PS4 AIO."},"1150":{"firmware":"۱۱.۵۰ تا ۱۳.۰۰","type":"Slopkit","info":"میزبان سازگار Slopkit."},"1302":{"firmware":"۱۳.۰۲ تا ۱۳.۵۲","type":"Relapse","info":"میزبان سازگار Relapse."},"1400":{"firmware":"۱۴.۰۰ تا ۱۴.۰۲","type":"Afterglow","info":"محیط اجرای Afterglow."},"unified":{"firmware":"۵.۰۵ تا ۱۴.۰۲","type":"میزبان یکپارچه","info":"مسیر یکپارچه؛ نسخه‌های قابل پشتیبانی را در خود میزبان بررسی کنید."}};
 var ZD_HOSTS = {
   unified:{title:"میزبان یکپارچه · ۵.۰۵ تا ۱۴.۰۲",description:"این گزینه فقط نسخه‌هایی را می‌پذیرد که داخل میزبان یکپارچه پشتیبانی شده‌اند.",path:"g2all/index.html"},
   "505":{title:"میزبان فریمور ۵.۰۵",description:"محیط اجرای مخصوص فریمور ۵.۰۵.",path:"ps4aio/505/index.html"},
@@ -136,6 +144,11 @@ function showHostLaunch(key){
   if(!host)return false;
   document.getElementById("launchTitle").textContent=host.title;
   document.getElementById("launchDescription").textContent=host.description;
+  var meta=ZD_HOST_META[key]||{};
+  document.getElementById("metaDate").textContent="۱۴۰۵/۰۹/۱۷";
+  document.getElementById("metaFirmware").textContent=meta.firmware||"—";
+  document.getElementById("metaHostType").textContent=meta.type||"—";
+  document.getElementById("metaHostInfo").textContent=meta.info||host.description;
   document.getElementById("launchNow").href=host.path;
   document.getElementById("launchScreen").hidden=false;
   var sections=document.querySelectorAll("main > .hero, main > .panel");
