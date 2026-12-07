@@ -67,25 +67,7 @@ footer a{color:#ff8794;text-decoration:none}
 .back-btn{background:#121822;border:1px solid #343e4c;color:#e7ebf2}
 .launch-note{font-size:10px!important;color:#9da8b7!important}
 
-.host-stage{position:fixed;inset:0;z-index:9999;background:#05070b}
-.host-stage[hidden]{display:none}
-#hostFrame{display:block;width:100%;height:100%;border:0;background:#05070b}
-.host-dock{position:fixed;right:12px;left:12px;bottom:10px;z-index:10000;max-width:760px;margin:auto;padding:12px 14px;background:rgba(9,12,18,.96);border:1px solid #ed3348;border-radius:14px;box-shadow:0 8px 30px #000b;color:#f5f7fb;font-family:Tahoma,Arial,sans-serif;backdrop-filter:blur(8px)}
-.dock-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
-.dock-head b{font-size:13px;letter-spacing:1px;color:#ff8794}
-.dock-head span{font-size:10px;color:#c5ceda;flex:1;text-align:center}
-.dock-head button{width:28px;height:26px;border:1px solid #394454;border-radius:7px;background:#171e29;color:#fff;font-size:18px}
-.dock-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-.dock-meta>div{background:#121923;border:1px solid #303846;border-radius:8px;padding:7px;text-align:center;min-width:0}
-.dock-meta small{display:block;color:#9da8b7;font-size:9px;margin-bottom:4px}
-.dock-meta strong{display:block;color:#fff;font-size:11px;line-height:1.5;overflow-wrap:anywhere}
-.dock-description{font-size:10px;line-height:1.7;color:#d4dbe5;margin-top:8px;text-align:center}
-.dock-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:7px}
-.dock-notes p{font-size:9px;line-height:1.7;color:#d7dce5;background:#111720;border-radius:7px;padding:6px;margin:0}
-.dock-actions{display:flex;justify-content:space-between;gap:12px;margin-top:8px;font-size:9px}
-.dock-actions a{color:#ff9aa5;text-decoration:none}
-.host-dock.collapsed .dock-meta,.host-dock.collapsed .dock-description,.host-dock.collapsed .dock-notes,.host-dock.collapsed .dock-actions{display:none}
-@media(max-width:600px){.host-dock{right:7px;left:7px;bottom:7px;padding:9px}.dock-notes{grid-template-columns:1fr;gap:4px}.dock-notes p{padding:4px 6px}.dock-notes p:nth-child(2){display:none}.dock-description{font-size:9px}.dock-actions{font-size:8px}}
+
 </style>
 </head>
 <body>
@@ -105,24 +87,7 @@ footer a{color:#ff8794;text-decoration:none}
 </svg>
 <p>مرجع تخصصی بازی و خدمات کنسول</p>
 </header>
-<section class="host-stage" id="hostStage" hidden aria-live="polite">
-<iframe id="hostFrame" title="محیط اجرای هاست ZAND DIGITAL" src="about:blank"></iframe>
-<div class="host-dock" id="hostDock">
-<div class="dock-head"><b>ZAND DIGITAL</b><span id="hostLoadStatus">در حال بارگذاری میزبان...</span><button type="button" id="dockToggle" onclick="toggleDock()">−</button></div>
-<div class="dock-meta">
-<div><small>نوع هاست</small><strong id="metaHostType">—</strong></div>
-<div><small>تاریخ بروزرسانی</small><strong id="metaDate">۱۴۰۵/۰۹/۱۷</strong></div>
-<div><small>فریمور</small><strong id="metaFirmware">—</strong></div>
-</div>
-<div class="dock-description" id="metaHostInfo">میزبان در حال آماده‌سازی است.</div>
-<div class="dock-notes">
-<p>• در صورت مواجهه با خطا، دوباره تلاش نکنید؛ فقط کنسول را ری‌استارت و مجدداً تلاش کنید.</p>
-<p>• این هاست در فریمورهای ۹.۰۰ تا ۱۴.۰۲ به فلش نیاز ندارد.</p>
-<p>• گلدهن پس از چند ثانیه به‌صورت خودکار لود می‌شود.</p>
-</div>
-<div class="dock-actions"><a id="openHostTop" href="#" target="_top">اگر هاست داخل کادر اجرا نشد، اینجا بزنید</a><a href="./">بازگشت به انتخاب فریمور</a></div>
-</div>
-</section>
+<section class="launch-screen" id="launchScreen" hidden aria-live="polite"><span class="host-tag">ZAND DIGITAL · PRIVATE LAUNCHER</span><h2 id="launchTitle">آماده‌سازی میزبان</h2><p id="launchDescription">میزبان سازگار با فریمور انتخاب‌شده آماده باز شدن است.</p><div class="launch-meta"><div class="meta-card"><small>آخرین بروزرسانی</small><strong id="metaDate">۱۴۰۵/۰۹/۱۷</strong></div><div class="meta-card"><small>نسخه فریمور</small><strong id="metaFirmware">—</strong></div><div class="meta-card"><small>نوع هاست</small><strong id="metaHostType">—</strong></div></div><div class="host-info-box"><b>اطلاعات میزبان</b><br><span id="metaHostInfo">اطلاعات میزبان انتخاب‌شده</span></div><div class="launch-actions"><a class="launch-btn" id="launchNow" href="#">ورود به محیط اجرای هاست</a><a class="back-btn" href="./">بازگشت به انتخاب فریمور</a></div><p class="launch-note">برای حفظ سازگاری مرورگر PS4، محیط اجرای هاست در همان دامنه و به‌صورت صفحه اصلی باز می‌شود؛ از iframe استفاده نمی‌کنیم.</p></section>
 <section class="hero">
 <div class="eyebrow">PLAYSTATION 4 · HOST</div>
 <h2>هاست اختصاصی پلی‌استیشن ۴</h2>
@@ -179,28 +144,19 @@ var ZD_HOSTS = {
 function showHostLaunch(key){
   var host=ZD_HOSTS[key];
   if(!host)return false;
+  document.getElementById("launchTitle").textContent=host.title;
+  document.getElementById("launchDescription").textContent=host.description;
   var meta=ZD_HOST_META[key]||{};
   document.getElementById("metaDate").textContent="۱۴۰۵/۰۹/۱۷";
   document.getElementById("metaFirmware").textContent=meta.firmware||"—";
   document.getElementById("metaHostType").textContent=meta.type||"—";
   document.getElementById("metaHostInfo").textContent=meta.info||host.description;
-  document.getElementById("openHostTop").href=host.path;
-  document.getElementById("hostLoadStatus").textContent="در حال بارگذاری میزبان و منابع آن...";
-  var stage=document.getElementById("hostStage");
-  stage.hidden=false;
-  var sections=document.querySelectorAll("main > header, main > .hero, main > .panel, main > footer");
+  document.getElementById("launchNow").href=host.path;
+  document.getElementById("launchScreen").hidden=false;
+  var sections=document.querySelectorAll("main > .hero, main > .panel");
   for(var i=0;i<sections.length;i++){sections[i].setAttribute("hidden","hidden");}
-  var frame=document.getElementById("hostFrame");
-  frame.onload=function(){document.getElementById("hostLoadStatus").textContent="صفحه میزبان بارگذاری شد؛ وضعیت کش توسط خود میزبان مدیریت می‌شود.";};
-  frame.src=host.path;
   document.title="ZAND DIGITAL | "+host.title;
   return true;
-}
-function toggleDock(){
-  var dock=document.getElementById("hostDock");
-  var button=document.getElementById("dockToggle");
-  if(dock.className.indexOf("collapsed")>=0){dock.className="host-dock";button.textContent="−";}
-  else{dock.className="host-dock collapsed";button.textContent="+";}
 }
 function autoDetectHost() {
   var ua=navigator.userAgent||"";
