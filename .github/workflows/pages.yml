@@ -30,7 +30,7 @@ jobs:
 
       - name: Use latest host as the published site
         run: |
-          rsync -a --delete --exclude='.git' --exclude='.github/workflows/pages.yml' site-source/ ./
+          rsync -a --delete --exclude='.git' --exclude='site-source/' --exclude='.github/workflows/pages.yml' site-source/ ./
           rm -rf site-source
 
       - name: Checkout upstream Afterglow
