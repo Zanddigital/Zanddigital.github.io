@@ -18,8 +18,20 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout ZAND DIGITAL site
+      - name: Checkout ZAND DIGITAL site repository
         uses: actions/checkout@v4
+
+      - name: Checkout latest independent host source
+        uses: actions/checkout@v4
+        with:
+          repository: Zanddigital/zand-ps4-host-v2
+          ref: main
+          path: site-source
+
+      - name: Use latest host as the published site
+        run: |
+          rsync -a --delete --exclude='.git' --exclude='.github/workflows/pages.yml' site-source/ ./
+          rm -rf site-source
 
       - name: Checkout upstream Afterglow
         uses: actions/checkout@v4
