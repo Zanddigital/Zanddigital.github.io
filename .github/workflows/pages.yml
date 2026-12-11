@@ -29,6 +29,7 @@ jobs:
           path: site-source
 
       - name: Use latest host as the published site
+        # Refresh the published artifact from the latest source repository commit.
         run: |
           rsync -a --delete --exclude='.git' --exclude='site-source/' --exclude='.github/workflows/pages.yml' site-source/ ./
           rm -rf site-source
