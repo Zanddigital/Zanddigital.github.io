@@ -31,7 +31,7 @@ jobs:
       - name: Use latest host as the published site
         # Refresh the published artifact from the latest source repository commit.
         run: |
-          rsync -a --delete --exclude='.git' --exclude='site-source/' --exclude='.github/workflows/pages.yml' site-source/ ./
+          rsync -a --delete --exclude='.git' --exclude='site-source/' --exclude='backups/' --exclude='.github/workflows/pages.yml' site-source/ ./
           rm -rf site-source
 
       - name: Checkout upstream Afterglow
@@ -45,7 +45,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: eddieygaming/ps4aio
-          ref: main
+          ref: caf8efbeb078a54dbe1c93b48bccf93569ef9a09
           path: ps4aio-source
 
       - name: Vendor PS4 AIO for same-origin offline cache
@@ -78,23 +78,19 @@ jobs:
           echo "Vendored Afterglow revision:"
           git -C afterglow-source rev-parse HEAD
 
-      - name: Checkout unified GoldHEN host
-        uses: actions/checkout@v4
-        with:
-          repository: patnawa/GoldhenPS4
-          ref: main
-          path: goldhen-source
-
-      - name: Vendor unified firmware host and upstream notices
+      - name: Install firmware-matched GoldHEN payload in the local ZAND engine
         run: |
-          mkdir -p g2all third-party-licenses
-          cp -a goldhen-source/dist/g2all/. g2all/
-          # AppCache manifests reference these shared assets one directory above /g2all.
-          cp -a goldhen-source/dist/img.jpg ./img.jpg
-          cp -a goldhen-source/dist/style.css ./style.css
-          cp -a goldhen-source/licenses/. third-party-licenses/
-          echo "Unified host source revision:"
-          git -C goldhen-source rev-parse HEAD
+          set -euo pipefail
+          TARGET="hosts/fw-unified-500-1402/engine/includes/payloads/HEN/goldhen_v2.4b18.12.bin"
+          SOURCE="ps4aio-source/relapse/goldhen/goldhen.bin"
+          test -s "$SOURCE"
+          mkdir -p "$(dirname "$TARGET")"
+          cp "$SOURCE" "$TARGET"
+          test "$(stat -c%s "$TARGET")" = "293120"
+          echo "GoldHEN 2.4b18.12 payload installed into local ZAND engine:"
+          sha256sum "$TARGET"
+          echo "PS4 AIO source revision:"
+          git -C ps4aio-source rev-parse HEAD
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
