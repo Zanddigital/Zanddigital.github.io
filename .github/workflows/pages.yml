@@ -29,7 +29,7 @@ jobs:
           path: site-source
 
       - name: Use latest host as the published site
-        # Refresh the published artifact from the latest source repository commit.
+        # Refresh the published artifact from the latest source repository commit (including staged cache flow v4).
         run: |
           echo "Publishing source revision:"
           git -C site-source rev-parse HEAD
