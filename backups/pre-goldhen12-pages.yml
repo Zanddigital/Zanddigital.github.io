@@ -1,0 +1,118 @@
+name: Deploy ZAND DIGITAL PS4 Host
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout ZAND DIGITAL site repository
+        uses: actions/checkout@v4
+
+      - name: Checkout latest independent host source
+        uses: actions/checkout@v4
+        with:
+          repository: Zanddigital/zand-ps4-host-v2
+          ref: main
+          path: site-source
+
+      - name: Use latest host as the published site
+        # Refresh the published artifact from the latest source repository commit.
+        run: |
+          rsync -a --delete --exclude='.git' --exclude='site-source/' --exclude='.github/workflows/pages.yml' site-source/ ./
+          rm -rf site-source
+
+      - name: Checkout upstream Afterglow
+        uses: actions/checkout@v4
+        with:
+          repository: well0nez/afterglow-web
+          ref: main
+          path: afterglow-source
+
+      - name: Checkout upstream PS4 AIO
+        uses: actions/checkout@v4
+        with:
+          repository: eddieygaming/ps4aio
+          ref: main
+          path: ps4aio-source
+
+      - name: Vendor PS4 AIO for same-origin offline cache
+        run: |
+          mkdir -p ps4aio
+          cp -a ps4aio-source/. ps4aio/
+          rm -rf ps4aio/.git
+          echo "Vendored PS4 AIO revision:"
+          git -C ps4aio-source rev-parse HEAD
+
+      - name: Fix PS4 AIO firmware-selector fallback route
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          for rel in ("700/version-selector.html", "900/version-selector.html", "css/version-selector.html"):
+              page = Path("ps4aio") / rel
+              source = page.read_text(encoding="utf-8")
+              old = "return '/webkit/';"
+              if old not in source:
+                  raise SystemExit(f"Expected fallback route not found in {page}")
+              page.write_text(source.replace(old, "return '../index.html';", 1), encoding="utf-8")
+              print(f"Fixed fallback route in {page}")
+          PY
+
+      - name: Vendor Afterglow for same-origin offline cache
+        run: |
+          mkdir -p afterglow
+          cp -a afterglow-source/. afterglow/
+          rm -rf afterglow/.git
+          echo "Vendored Afterglow revision:"
+          git -C afterglow-source rev-parse HEAD
+
+      - name: Checkout unified GoldHEN host
+        uses: actions/checkout@v4
+        with:
+          repository: patnawa/GoldhenPS4
+          ref: main
+          path: goldhen-source
+
+      - name: Vendor unified firmware host and upstream notices
+        run: |
+          mkdir -p g2all third-party-licenses
+          cp -a goldhen-source/dist/g2all/. g2all/
+          # AppCache manifests reference these shared assets one directory above /g2all.
+          cp -a goldhen-source/dist/img.jpg ./img.jpg
+          cp -a goldhen-source/dist/style.css ./style.css
+          cp -a goldhen-source/licenses/. third-party-licenses/
+          echo "Unified host source revision:"
+          git -C goldhen-source rev-parse HEAD
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Upload site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
