@@ -31,6 +31,8 @@ jobs:
       - name: Use latest host as the published site
         # Refresh the published artifact from the latest source repository commit.
         run: |
+          echo "Publishing source revision:"
+          git -C site-source rev-parse HEAD
           rsync -a --delete --exclude='.git' --exclude='site-source/' --exclude='backups/' --exclude='.github/workflows/pages.yml' site-source/ ./
           rm -rf site-source
 
